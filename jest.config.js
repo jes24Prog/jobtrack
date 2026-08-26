@@ -1,0 +1,43 @@
+module.exports = {
+  preset: '@react-native/jest-preset',
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  transformIgnorePatterns: [
+    'node_modules/(?!(react-native|@react-native|react-native-reanimated|react-native-gesture-handler|react-native-screens|react-native-safe-area-context|@react-navigation|react-native-vector-icons|@notifee)/)',
+  ],
+  moduleNameMapper: {
+    '^@types$': '<rootDir>/src/types/index',
+    '^@types/(.*)$': '<rootDir>/src/types/$1',
+    '^@utils/(.*)$': '<rootDir>/src/utils/$1',
+    '^@components/(.*)$': '<rootDir>/src/components/$1',
+    '^@screens/(.*)$': '<rootDir>/src/screens/$1',
+    '^@navigation/(.*)$': '<rootDir>/src/navigation/$1',
+    '^@database/(.*)$': '<rootDir>/src/database/$1',
+    '^@repositories/(.*)$': '<rootDir>/src/repositories/$1',
+    '^@services/(.*)$': '<rootDir>/src/services/$1',
+    '^@hooks/(.*)$': '<rootDir>/src/hooks/$1',
+    '^@store/(.*)$': '<rootDir>/src/store/$1',
+    '^@theme/(.*)$': '<rootDir>/src/theme/$1',
+    '^@constants/(.*)$': '<rootDir>/src/constants/$1',
+    '^@assets/(.*)$': '<rootDir>/src/assets/$1',
+    '^@features/(.*)$': '<rootDir>/src/features/$1',
+    '^@domain/(.*)$': '<rootDir>/src/domain/$1',
+    '^@validation/(.*)$': '<rootDir>/src/validation/$1',
+  },
+  setupFiles: ['./jest.setup.js'],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.d.ts',
+    '!src/**/index.ts',
+    '!src/types/**',
+    '!src/constants/**',
+    '!src/assets/**',
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 60,
+      functions: 60,
+      lines: 60,
+      statements: 60,
+    },
+  },
+};
