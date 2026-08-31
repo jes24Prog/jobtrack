@@ -12,7 +12,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useThemedStyles } from '@theme/styled';
-import { Theme } from '@theme/ThemeContext';
+import { Theme, useTheme } from '@theme/ThemeContext';
 import { DashboardStackParamList } from '@navigation/types';
 import { useApplications } from '@hooks/useApplications';
 import { useInterviews } from '@hooks/useInterviews';
@@ -232,8 +232,8 @@ export const DashboardScreen: React.FC = () => {
         </View>
         <View style={styles.loadingContainer}>
           <SkeletonCard />
-          <SkeletonCard style={{ marginTop: t.spacing.md }} />
-          <SkeletonCard style={{ marginTop: t.spacing.md }} />
+          <SkeletonCard style={{ marginTop: 16 }} />
+          <SkeletonCard style={{ marginTop: 16 }} />
         </View>
       </>
     );
@@ -327,7 +327,7 @@ export const DashboardScreen: React.FC = () => {
         </View>
 
         {funnel.length > 0 && (
-          <View style={{ marginBottom: t.spacing.xxl }}>
+          <View style={{ marginBottom: 24 }}>
             <Text style={styles.sectionTitle}>Application Funnel</Text>
             {funnel.slice(0, 6).map((entry) => (
               <View key={entry.status} style={styles.funnelBar}>
@@ -350,7 +350,7 @@ export const DashboardScreen: React.FC = () => {
         )}
 
         {upcoming.length > 0 && (
-          <View style={{ marginBottom: t.spacing.xxl }}>
+          <View style={{ marginBottom: 24 }}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Upcoming Interviews</Text>
             </View>
@@ -376,7 +376,7 @@ export const DashboardScreen: React.FC = () => {
         )}
 
         {incomplete.length > 0 && (
-          <View style={{ marginBottom: t.spacing.xxl }}>
+          <View style={{ marginBottom: 24 }}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Pending Tasks</Text>
             </View>

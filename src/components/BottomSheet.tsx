@@ -104,7 +104,7 @@ export const AppBottomSheet: React.FC<AppBottomSheetProps> = ({
   const styles = useThemedStyles((theme: Theme) => {
     return StyleSheet.create({
       backdrop: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: theme.colors.overlay,
       } as ViewStyle,
       container: {

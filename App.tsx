@@ -33,9 +33,9 @@ function App() {
         await runMigrations();
         await seedDatabase({ testData: __DEV__ });
         setIsReady(true);
-      } catch (err) {
+      } catch (err: any) {
         console.error('Failed to initialize app:', err);
-        setError('Failed to initialize the app. Please restart.');
+        setError('Failed to initialize the app: ' + (err?.message || String(err)));
       }
     }
     initializeApp();

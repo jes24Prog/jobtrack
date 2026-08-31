@@ -11,7 +11,7 @@ export { Timeline } from './Timeline';
 export { EmptyState } from './EmptyState';
 export { SearchBar } from './SearchBar';
 export { FilterChip } from './FilterChip';
-export { AppDatePicker as DatePicker } from './DatePicker';
+export { AppDatePicker, AppDatePicker as DatePicker } from './DatePicker';
 export { SalaryInput } from './SalaryInput';
 export { TagSelector } from './TagSelector';
 export {

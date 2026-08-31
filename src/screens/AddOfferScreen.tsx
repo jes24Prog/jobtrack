@@ -14,7 +14,7 @@ import {
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useThemedStyles } from '@theme/styled';
-import { Theme } from '@theme/ThemeContext';
+import { Theme, useTheme } from '@theme/ThemeContext';
 import { RootStackParamList } from '@navigation/types';
 import { useOffers } from '@hooks/useOffers';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

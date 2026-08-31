@@ -1,13 +1,5 @@
-import { v4 as uuidv4 } from 'uuid';
-import { type DB } from '@op-engineering/op-sqlite';
-import { getDatabase } from './connection';
-import { DEFAULT_STATUSES } from '../constants/statuses';
-
-interface SeedOptions {
-  testData?: boolean;
-}
-
-export async function seedDatabase(options: SeedOptions = {}): Promise<void> {
+export async function seedDatabase(options: any = {}): Promise<void> {
+  const { getDatabase } = require('./connection');
   const db = await getDatabase();
 
   const statusCount = await db.execute(
@@ -15,20 +7,23 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<void> {
   );
   if (statusCount.rows[0].count === 0) {
     const now = new Date().toISOString();
-    for (const status of DEFAULT_STATUSES) {
+    const statuses = [
+      { id: 'status-wishlist', name: 'Wishlist', color: '#9CA3AF', icon: 'bookmark', order: 0, is_custom: false, is_system: false },
+      { id: 'status-researching', name: 'Researching', color: '#60A5FA', icon: 'search', order: 1, is_custom: false, is_system: false },
+      { id: 'status-applied', name: 'Applied', color: '#34D399', icon: 'send', order: 2, is_custom: false, is_system: true },
+      { id: 'status-interview', name: 'Interview', color: '#FBBF24', icon: 'briefcase', order: 3, is_custom: false, is_system: true },
+      { id: 'status-offer', name: 'Offer', color: '#A78BFA', icon: 'gift', order: 4, is_custom: false, is_system: true },
+      { id: 'status-accepted', name: 'Accepted', color: '#10B981', icon: 'check-circle', order: 5, is_custom: false, is_system: true },
+      { id: 'status-rejected', name: 'Rejected', color: '#EF4444', icon: 'x-circle', order: 6, is_custom: false, is_system: true },
+      { id: 'status-declined', name: 'Declined', color: '#F97316', icon: 'minus-circle', order: 7, is_custom: false, is_system: true },
+      { id: 'status-withdrawn', name: 'Withdrawn', color: '#6B7280', icon: 'arrow-left-circle', order: 8, is_custom: false, is_system: false },
+      { id: 'status-ghosted', name: 'Ghosted', color: '#D1D5DB', icon: 'eye-off', order: 9, is_custom: false, is_system: false },
+      { id: 'status-pending', name: 'Pending', color: '#F59E0B', icon: 'clock', order: 10, is_custom: false, is_system: false },
+    ];
+    for (const status of statuses) {
       await db.execute(
-        `INSERT INTO statuses (id, name, color, icon, "order", is_custom, is_system, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
-        [
-          status.id,
-          status.name,
-          status.color,
-          status.icon,
-          status.order,
-          status.is_custom ? 1 : 0,
-          status.is_system ? 1 : 0,
-          now,
-        ],
+        `INSERT INTO statuses (id, name, color, icon, "order", is_custom, is_system, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
+        [status.id, status.name, status.color, status.icon, status.order, status.is_custom ? 1 : 0, status.is_system ? 1 : 0, now],
       );
     }
   }
@@ -43,22 +38,7 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<void> {
         notification_interviews, notification_follow_ups, notification_tasks, notification_deadlines,
         biometric_enabled, onboarding_completed, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-      [
-        'settings-default',
-        'system',
-        'status-wishlist',
-        'USD',
-        'LinkedIn',
-        14,
-        1,
-        1,
-        1,
-        1,
-        0,
-        0,
-        now,
-        now,
-      ],
+      ['default', 'system', 'status-wishlist', 'USD', 'LinkedIn', 14, 1, 1, 1, 1, 0, 0, now, now],
     );
   }
 
@@ -67,22 +47,8 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<void> {
   }
 }
 
-interface TestCompany {
-  id: string;
-  name: string;
-  website: string | null;
-  industry: string | null;
-  size: string | null;
-  location: string | null;
-}
-
-const TEST_COMPANIES: TestCompany[] = [
-  { id: uuidv4(), name: 'Acme Corp', website: 'https://acme.com', industry: 'Technology', size: '1000-5000', location: 'New York, NY' },
-  { id: uuidv4(), name: 'TechFlow Inc', website: 'https://techflow.io', industry: 'SaaS', size: '200-500', location: 'San Francisco, CA' },
-  { id: uuidv4(), name: 'DataVault', website: 'https://datavault.dev', industry: 'Data Analytics', size: '500-1000', location: 'Austin, TX' },
-];
-
-async function seedTestData(db: DB): Promise<void> {
+async function seedTestData(db: any): Promise<void> {
+  const { v4: uuidv4 } = require('uuid');
   const now = new Date().toISOString();
 
   const companyCount = await db.execute('SELECT COUNT(*) as count FROM companies;');
@@ -90,11 +56,15 @@ async function seedTestData(db: DB): Promise<void> {
     return;
   }
 
-  for (const company of TEST_COMPANIES) {
+  const companies = [
+    { id: uuidv4(), name: 'Acme Corp', website: 'https://acme.com', industry: 'Technology', size: '1000-5000', location: 'New York, NY' },
+    { id: uuidv4(), name: 'TechFlow Inc', website: 'https://techflow.io', industry: 'SaaS', size: '200-500', location: 'San Francisco, CA' },
+    { id: uuidv4(), name: 'DataVault', website: 'https://datavault.dev', industry: 'Data Analytics', size: '500-1000', location: 'Austin, TX' },
+  ];
+  for (const c of companies) {
     await db.execute(
-      `INSERT INTO companies (id, name, logo_uri, website, industry, size, location, notes, created_at, updated_at)
-       VALUES (?, ?, NULL, ?, ?, ?, ?, '', ?, ?);`,
-      [company.id, company.name, company.website, company.industry, company.size, company.location, now, now],
+      `INSERT INTO companies (id, name, logo_uri, website, industry, size, location, notes, created_at, updated_at) VALUES (?, ?, NULL, ?, ?, ?, ?, '', ?, ?);`,
+      [c.id, c.name, c.website, c.industry, c.size, c.location, now, now],
     );
   }
 
@@ -103,7 +73,7 @@ async function seedTestData(db: DB): Promise<void> {
   await db.execute(
     `INSERT INTO contacts (id, name, position, company_id, email, phone, linkedin, notes, relationship, created_at, updated_at)
      VALUES (?, 'John Smith', 'Hiring Manager', ?, 'john@acme.com', '+1-555-0199', 'https://linkedin.com/in/johnsmith', 'Met at career fair', 'Hiring Manager', ?, ?);`,
-    [contactId, TEST_COMPANIES[0].id, now, now],
+    [contactId, companies[0].id, now, now],
   );
 
   await db.execute(
@@ -113,17 +83,7 @@ async function seedTestData(db: DB): Promise<void> {
      VALUES (?, ?, 'Senior Engineer', 'Build amazing products', 'https://acme.com/jobs/1', 'full-time', 'full-time', 'hybrid', 'New York, NY',
       150000, 200000, 'USD', ?, ?, ?, 'Applied', 'high', 'LinkedIn',
       ?, ?, NULL, NULL, '["tech","senior"]', 'Exciting opportunity', 1, 0, ?, ?);`,
-    [
-      applicationId,
-      TEST_COMPANIES[0].id,
-      now,
-      now,
-      now,
-      contactId,
-      contactId,
-      now,
-      now,
-    ],
+    [applicationId, companies[0].id, now, now, now, contactId, contactId, now, now],
   );
 
   const interviewId = uuidv4();
@@ -148,11 +108,10 @@ async function seedTestData(db: DB): Promise<void> {
     [uuidv4(), applicationId, now, now],
   );
 
-  const docId = uuidv4();
   await db.execute(
     `INSERT INTO documents (id, application_id, name, type, file_uri, mime_type, file_size, version, notes, created_at, updated_at)
      VALUES (?, ?, 'Resume_v1.pdf', 'resume', '/documents/resume.pdf', 'application/pdf', 245000, '1.0', 'Main resume', ?, ?);`,
-    [docId, applicationId, now, now],
+    [uuidv4(), applicationId, now, now],
   );
 
   await db.execute(

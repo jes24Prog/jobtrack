@@ -11,7 +11,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useThemedStyles } from '@theme/styled';
-import { Theme } from '@theme/ThemeContext';
+import { Theme, useTheme } from '@theme/ThemeContext';
 import { CalendarStackParamList } from '@navigation/types';
 import { useInterviews } from '@hooks/useInterviews';
 import { useTasks } from '@hooks/useTasks';
@@ -367,7 +367,7 @@ export const CalendarScreen: React.FC = () => {
         )}
 
         {viewMode === 'agenda' && (
-          <View style={{ paddingHorizontal: t.spacing.lg }}>
+          <View style={{ paddingHorizontal: 16 }}>
             {agendaItems.length === 0 ? (
               <EmptyState icon="calendar-blank" title="No Upcoming Events" message="No interviews or tasks scheduled in the next 30 days." />
             ) : (

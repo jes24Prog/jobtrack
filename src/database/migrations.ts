@@ -1,4 +1,3 @@
-import { type DB } from '@op-engineering/op-sqlite';
 import { getDatabase } from './connection';
 
 interface Migration {
@@ -240,7 +239,7 @@ const migrations: Migration[] = [
 
 export const LATEST_VERSION = migrations.length;
 
-async function getMetaVersion(database: DB): Promise<number> {
+async function getMetaVersion(database: any): Promise<number> {
   const results = await database.execute(
     'SELECT name FROM sqlite_master WHERE type="table" AND name="_meta";',
   );

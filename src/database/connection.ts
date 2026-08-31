@@ -26,7 +26,7 @@ export async function closeDatabase(): Promise<void> {
     return;
   }
   try {
-    db.closeAsync();
+    await db.closeAsync();
     db = null;
   } catch (error) {
     if (__DEV__) {

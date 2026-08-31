@@ -42,7 +42,7 @@ export const LoadingOverlay: React.FC<LoadingOverlayProps> = ({
   const styles = useThemedStyles((theme: Theme) => {
     return StyleSheet.create({
       backdrop: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: theme.colors.overlay,
         justifyContent: 'center' as const,
         alignItems: 'center' as const,

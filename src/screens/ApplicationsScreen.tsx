@@ -12,7 +12,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useThemedStyles } from '@theme/styled';
-import { Theme } from '@theme/ThemeContext';
+import { Theme, useTheme } from '@theme/ThemeContext';
 import { ApplicationsStackParamList } from '@navigation/types';
 import { useApplications } from '@hooks/useApplications';
 import { useStatuses } from '@hooks/useStatuses';
@@ -44,6 +44,7 @@ export const ApplicationsScreen: React.FC = () => {
   const [filter, setFilter] = useState<FilterMode>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortAsc, setSortAsc] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     loadStatuses();
